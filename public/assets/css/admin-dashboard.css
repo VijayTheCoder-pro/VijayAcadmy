@@ -1,0 +1,5 @@
+
+body { background: #0f172a; color: #f8fafc; }
+.admin-wrapper { min-height: 100vh; background: linear-gradient(180deg, #111827 0%, #0b1121 100%); }
+.admin-card { border: 1px solid rgba(255,255,255,.08); }
+.card { border-radius: 28px; }

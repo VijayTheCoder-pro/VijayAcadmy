@@ -1,0 +1,5 @@
+
+body { background: #f2f4f9; }
+.course-header { background-image: radial-gradient(circle at top, rgba(13,110,253,.2), transparent 40%); }
+.course-summary { min-width: 260px; }
+.avatar { width: 56px; height: 56px; font-size: 1.25rem; }

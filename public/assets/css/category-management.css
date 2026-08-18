@@ -1,0 +1,20 @@
+
+body { background: #0b1220; color: #f8fafc; }
+.admin-wrapper { min-height: 100vh; background: linear-gradient(180deg, #111827 0%, #0b1220 100%); }
+.category-card { border: 1px solid rgba(255,255,255,.08); }
+/* Category table - Bootstrap ke apne theme variables use kar rahe hain,
+   isliye light aur dark dono mode me automatically sahi color aayega */
+
+.category-table-wrapper .table > thead > tr > th {
+    border-bottom: 1px solid var(--bs-border-color);
+    font-weight: 600;
+}
+
+.category-table-wrapper .table > tbody > tr > td {
+    border-top: none;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+.category-table-wrapper .table > tbody > tr:last-child > td {
+    border-bottom: none;
+}

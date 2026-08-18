@@ -1,0 +1,4 @@
+
+body { background: #f7f7ff; }
+.auth-section { min-height: 100vh; display: flex; align-items: center; }
+.card { border-radius: 24px; }

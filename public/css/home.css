@@ -1,0 +1,140 @@
+
+body { background: #eef4ff; color: #212529; }
+.navbar, .navbar.bg-white {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+    border-bottom: 1px solid rgba(13,110,253,0.08);
+    z-index: 1030;
+}
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem 0 3rem;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(13,110,253,0.12), transparent 32%);
+    pointer-events: none;
+}
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+.hero-card {
+    border-radius: 32px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,249,255,0.96));
+    box-shadow: 0 24px 80px rgba(13,110,253,0.08);
+    border: 1px solid rgba(13,110,253,0.12);
+}
+.hero-card .course-card {
+    background: rgba(13,110,253,0.05);
+    border: 1px solid rgba(13,110,253,0.1);
+    transition: all 0.3s ease;
+}
+.hero-card .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 32px rgba(13,110,253,0.12);
+    background: rgba(13,110,253,0.1);
+}
+.course-card .card-body { min-height: 200px; }
+.features {
+    background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #ffffff 100%);
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+}
+.features::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(13,110,253,0.12), transparent 32%);
+    pointer-events: none;
+    z-index: 0;
+}
+.features > .container {
+    position: relative;
+    z-index: 1;
+}
+.popular-courses {
+    background: linear-gradient(180deg, #eef4ff 0%, #ffffff 100%);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    border-top: 1px solid rgba(13,110,253,0.08);
+}
+.features .feature-card,
+.popular-courses .course-card {
+    background: #ffffff;
+}
+.features .feature-card {
+    border: none;
+    box-shadow: 0 24px 60px rgba(13,110,253,0.08);
+    padding: 2rem;
+    min-height: 280px;
+}
+.features .feature-card .display-6 {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13,110,253,0.12);
+    color: #0d6efd;
+    margin-bottom: 1rem;
+}
+.features .feature-card h5 {
+    margin-top: 0.75rem;
+}
+.features .feature-card p {
+    color: #6c757d;
+}
+.popular-courses .course-card {
+    border-radius: 28px;
+    border: 1px solid rgba(13,110,253,0.14);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 16px 35px rgba(13,110,253,0.08);
+    transform-origin: center center;
+}
+.popular-courses .course-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 28px 70px rgba(13,110,253,0.16);
+    border-color: rgba(13,110,253,0.24);
+}
+.popular-courses .course-card .card-body {
+    min-height: 230px;
+}
+.popular-courses .course-card .badge {
+    opacity: 0.95;
+}
+.popular-courses .course-card h5,
+.features .feature-card h5 {
+    font-weight: 700;
+}
+.popular-courses .course-card p,
+.features .feature-card p {
+    color: #495057;
+    font-weight: 500;
+}
+.popular-courses .card-footer {
+    background: #f8f9ff;
+    border-top: 1px solid rgba(13,110,253,0.08);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.popular-courses .text-primary {
+    color: #0d6efd;
+}
+.popular-courses a.text-primary:hover {
+    color: #0a58ca;
+    text-decoration: none;
+}
+.feature-card { background: #ffffff; transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease; border: 1px solid rgba(13,110,253,0.08); }
+.feature-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(13,110,253,0.12); }
+.footer-link { color: rgba(255,255,255,0.8); text-decoration: none; }
+.footer-link:hover { color: #ffffff; }
