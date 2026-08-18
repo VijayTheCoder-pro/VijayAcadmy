@@ -71,25 +71,24 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // ========== Confirm Delete Button ==========
-    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-    if (confirmDeleteBtn) {
-        confirmDeleteBtn.addEventListener('click', function() {
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('#confirmDeleteBtn')) {
             if (deleteTargetId) {
                 performDelete(deleteTargetId);
             }
             closeDeleteModal();
-        });
-    }
+        }
+    });
     
     // Close delete modal on overlay click
-    const deleteOverlay = document.getElementById('deleteOverlay');
-    if (deleteOverlay) {
+    const deleteOverlays = document.querySelectorAll('.sweetalert-overlay');
+    deleteOverlays.forEach(function(deleteOverlay) {
         deleteOverlay.addEventListener('click', function(e) {
             if (e.target === this) {
                 closeDeleteModal();
             }
         });
-    }
+    });
     
     // Close delete modal on Escape key
     document.addEventListener('keydown', function(e) {
@@ -108,14 +107,14 @@ function viewMessage(id) {
 // ========== Delete Confirmation ==========
 function confirmDelete(id) {
     deleteTargetId = id;
-    const overlay = document.getElementById('deleteOverlay');
+    const overlay = document.getElementById('deleteOverlay' + id);
     if (overlay) {
         overlay.classList.add('active');
     }
 }
 
 function closeDeleteModal() {
-    const overlay = document.getElementById('deleteOverlay');
+    const overlay = document.querySelector('.sweetalert-overlay.active');
     if (overlay) {
         overlay.classList.remove('active');
     }

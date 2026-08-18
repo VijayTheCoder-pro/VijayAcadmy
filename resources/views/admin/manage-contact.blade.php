@@ -121,7 +121,7 @@
                                     </thead>
                                     <tbody id="contactsTableBody">
                                         @foreach ($data as $row)
-                                            <tr data-id="1" class="contact-row">
+                                            <tr data-id="{{ $row->id }}" class="contact-row">
                                                 <td class="ps-4">
                                                     <div class="d-flex align-items-center gap-3">
                                                         <div class="avatar-circle bg-primary text-white fw-bold">
@@ -142,8 +142,8 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div class="small text-secondary">{{ date('Y-m-d') }}</div>
-                                                    <div class="small text-muted">{{ date('h:i A') }}</div>
+                                                    <div class="small text-secondary">{{ $row->created_at->format('Y-m-d') }}</div>
+                                                    <div class="small text-muted">{{ $row->created_at->format('h:i A') }}</div>
                                                 </td>
                                                 <td class="text-center pe-4">
                                                     <div class="action-btns">
@@ -153,15 +153,14 @@
                                                             title="View Message">
                                                             <i class="bi bi-eye-fill"></i>
                                                         </button>
-                                                        <button class="btn btn-sm btn-delete" onclick="confirmDelete(1)"
+                                                        <button class="btn btn-sm btn-delete" onclick="confirmDelete({{ $row->id }})"
                                                             title="Delete Message">
                                                             <i class="bi bi-trash-fill"></i>
                                                         </button>
                                                     </div>
                                                 </td>
                                             </tr>
-
-
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -188,7 +187,8 @@
             </div>
         </div>
 
-        <!-- View Message Modal -->
+        @foreach ($data as $row)
+            <!-- View Message Modal -->
         <div class="modal fade" id="viewModal{{ $row->id }}" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content rounded-4 border-0">
@@ -222,6 +222,8 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
                 <!-- Reply Modal -->
                 <div class="modal fade" id="replyModal{{ $row->id }}" tabindex="-1">
