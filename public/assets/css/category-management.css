@@ -1,9 +1,9 @@
+﻿/* VijayAcademy Admin - Category Management
+   Design: shared admin theme (admin-dashboard.css) use karta hai */
 
-body { background: #0b1220; color: #f8fafc; }
-.admin-wrapper { min-height: 100vh; background: linear-gradient(180deg, #111827 0%, #0b1220 100%); }
-.category-card { border: 1px solid rgba(255,255,255,.08); }
-/* Category table - Bootstrap ke apne theme variables use kar rahe hain,
-   isliye light aur dark dono mode me automatically sahi color aayega */
+.category-card {
+    border: 1px solid var(--border, rgba(148,163,184,0.24));
+}
 
 .category-table-wrapper .table > thead > tr > th {
     border-bottom: 1px solid var(--bs-border-color);

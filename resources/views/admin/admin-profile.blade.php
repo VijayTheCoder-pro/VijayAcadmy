@@ -1,199 +1,140 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Profile</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <style>
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .admin-navbar {
-            background: rgba(0, 0, 0, 0.8);
-            padding: 1rem 2rem;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .admin-navbar a {
-            color: white;
-            text-decoration: none;
-            margin-left: 1.5rem;
-        }
-        
-        .admin-container {
-            padding: 2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .profile-card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            padding: 2rem;
-        }
-        
-        .profile-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            margin: 0 auto 1rem;
-        }
-        
-        .profile-header h1 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            color: #333;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        
-        .form-control {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 0.75rem;
-        }
-        
-        .form-control:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-        }
-        
-        .btn-save {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 0.75rem 2rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        
-        .btn-save:hover {
-            transform: translateY(-2px);
-            color: white;
-        }
-        
-        .footer-text {
-            text-align: center;
-            color: rgba(255, 255, 255, 0.8);
-            padding: 2rem;
-        }
-    </style>
-</head>
-<body>
-    <div class="admin-navbar">
-        <h4 style="margin: 0;"><i class="bi bi-speedometer2"></i> Admin Panel</h4>
+﻿@extends('admin.admin-layout.layout')
+@section('title', 'Admin Profile')
+
+@push('css')
+    <link rel="stylesheet" href="{{ asset('assets/css/admin-profile.css') }}">
+@endpush
+
+@section('content')
+
+    <!-- Page Header -->
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <a href="/admin/dashboard">Dashboard</a>
-            <a href="/admin/logout">Logout</a>
+            <h2 class="fw-bold text-white mb-1"><i class="bi bi-person-circle"></i> Admin Profile</h2>
+            <p class="text-secondary mb-0">Manage your administrator profile and account settings.</p>
         </div>
+        <a href="/admin-index" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+        </a>
     </div>
-    
-    <div class="admin-container">
-        <div class="profile-card">
-            <div class="profile-header">
-                <div class="profile-avatar">
-                    <i class="bi bi-person"></i>
-                </div>
-                <h1>Admin Profile</h1>
-                <p class="text-muted">Update your profile information</p>
-            </div>
-            
-            <form method="POST" action="/admin/profile/update">
-                <div class="form-group">
-                    <label><i class="bi bi-person"></i> Name</label>
-                    <input type="text" class="form-control" name="name" value="{{ $admin->name ?? 'Admin' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="bi bi-envelope"></i> Email</label>
-                    <input type="email" class="form-control" name="email" value="{{ $admin->email ?? '' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="bi bi-telephone"></i> Phone</label>
-                    <input type="tel" class="form-control" name="phone" value="{{ $admin->phone ?? '' }}">
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="bi bi-lock"></i> New Password (Leave blank to keep current)</label>
-                    <input type="password" class="form-control" name="password" placeholder="Enter new password">
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="bi bi-lock-check"></i> Confirm Password</label>
-                    <input type="password" class="form-control" name="password_confirmation" placeholder="Confirm password">
-                </div>
-                
-                <button type="submit" class="btn-save w-100">
-                    <i class="bi bi-check-circle"></i> Save Changes
-                </button>
-            </form>
-        </div>
-    </div>
-    
-    <div class="footer-text">
-        <p>&copy; 2026 Admin Profile. All rights reserved.</p>
-    </div>
+
     <div class="row g-4">
+        <!-- Profile Summary Card -->
         <div class="col-lg-4">
-            <div class="card rounded-4 bg-white shadow-sm p-4">
+            <div class="card rounded-4 bg-white shadow-sm p-4 border-0 h-100">
                 <div class="text-center mb-4">
-                    <div class="avatar-large rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3">A</div>
-                    <h4 class="fw-bold">Admin Neha</h4>
-                    <p class="text-secondary">Platform administrator</p>
+                    <div class="avatar-large d-inline-flex align-items-center justify-content-center mb-3">
+                        A
+                    </div>
+                    <h4 class="fw-bold mb-1">{{ $admin->name ?? 'Admin' }}</h4>
+                    <p class="text-secondary mb-0">{{ $admin->email ?? 'admin@vijayacademy.com' }}</p>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary mt-2 px-3 py-2">Super Admin</span>
                 </div>
-                <p class="text-secondary">Responsible for governance, quality control, and admin operations across VijayAcademy.</p>
+
+                <hr>
+
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Role</span>
+                        <span class="fw-semibold">Super Admin</span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Phone</span>
+                        <span class="fw-semibold">+91 98765 43210</span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2">
+                        <span class="text-secondary">Member since</span>
+                        <span class="fw-semibold">2023</span>
+                    </li>
+                </ul>
+
+                <hr>
+
+                <p class="text-secondary small mb-0">
+                    Responsible for governance, quality control, and admin operations across VijayAcademy.
+                </p>
             </div>
         </div>
+
+        <!-- Edit Form Card -->
         <div class="col-lg-8">
-            <div class="card rounded-4 bg-white shadow-sm p-4">
-                <h4 class="fw-bold mb-3">Admin Details</h4>
-                <div class="row g-3 mb-4">
-                    <div class="col-md-6"><strong>Email</strong><p class="text-secondary mb-0">admin@vijayacademy.com</p></div>
-                    <div class="col-md-6"><strong>Phone</strong><p class="text-secondary mb-0">+91 98765 43210</p></div>
-                    <div class="col-md-6"><strong>Role</strong><p class="text-secondary mb-0">Super Admin</p></div>
-                    <div class="col-md-6"><strong>Member since</strong><p class="text-secondary mb-0">2023</p></div>
+            <div class="card rounded-4 bg-white shadow-sm p-4 border-0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Details</h5>
                 </div>
-                <h5 class="fw-bold">Recent actions</h5>
+
+                <form method="POST">
+                    @csrf
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person me-1 text-primary"></i>Name
+                            </label>
+                            <input type="text" class="form-control" name="name" value="{{ $admin->name ?? 'Admin' }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-envelope me-1 text-primary"></i>Email
+                            </label>
+                            <input type="email" class="form-control" name="email" value="{{ $admin->email ?? '' }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-telephone me-1 text-primary"></i>Phone
+                            </label>
+                            <input type="tel" class="form-control" name="phone" value="{{ $admin->phone ?? '' }}" placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-lock me-1 text-primary"></i>New Password
+                            </label>
+                            <input type="password" class="form-control" name="password" placeholder="Leave blank to keep current">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-lock-check me-1 text-primary"></i>Confirm Password
+                            </label>
+                            <input type="password" class="form-control" name="password_confirmation" placeholder="Confirm new password">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="reset" class="btn btn-light">Reset</button>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Recent actions -->
+            <div class="card rounded-4 bg-white shadow-sm p-4 border-0 mt-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Actions</h5>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item">Approved new course proposals</li>
-                    <li class="list-group-item">Reviewed pending user requests</li>
-                    <li class="list-group-item">Updated category structure</li>
+                    <li class="list-group-item d-flex align-items-center gap-3 px-0">
+                        <span class="avatar-circle bg-success text-white">OK</span>
+                        <span class="fw-semibold">Approved new course proposals</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center gap-3 px-0">
+                        <span class="avatar-circle bg-warning text-white">RV</span>
+                        <span class="fw-semibold">Reviewed pending user requests</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center gap-3 px-0">
+                        <span class="avatar-circle bg-info text-white">CA</span>
+                        <span class="fw-semibold">Updated category structure</span>
+                    </li>
                 </ul>
             </div>
         </div>
     </div>
-</div>
-</div>
+
 @endsection
+
 @push('js')
-    
-<script src="{{asset('/assets/js/admin-profile.js')}}"></script>
+    <script src="{{ asset('assets/js/admin-profile.js') }}"></script>
 @endpush

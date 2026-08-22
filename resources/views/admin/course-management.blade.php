@@ -1,13 +1,12 @@
 @extends('admin.admin-layout.layout')
-@section('title', 'Course-Management')
+@section('title', 'Course Management')
 
 @push('css')
     <link rel="stylesheet" href="{{ asset('assets/css/course-management.css') }}">
 @endpush
+
 @section('content')
 
-    <body class="admin-area">
-        <div id="admin-navbar"></div>
         <div class="admin-wrapper">
             <div class="container py-5">
                 <div class="row g-4">
@@ -54,6 +53,7 @@
             </div>
         </div>
     @endsection
+
     @push('js')
-        <script src="{{ asset('/assets/js/course-management.js') }}"></script>
+        <script src="{{ asset('assets/js/course-management.js') }}"></script>
     @endpush

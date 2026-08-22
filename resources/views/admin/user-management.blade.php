@@ -1,13 +1,12 @@
 @extends('admin.admin-layout.layout')
-@section('title', 'User-Management')
+@section('title', 'User Management')
 
 @push('css')
     <link rel="stylesheet" href="{{ asset('assets/css/user-management.css') }}">
 @endpush
+
 @section('content')
 
-    <body class="admin-area">
-        <div id="admin-navbar"></div>
         <div class="admin-wrapper">
             <div class="container py-5">
                 <div class="row g-4">

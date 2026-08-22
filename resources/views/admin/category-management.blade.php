@@ -7,7 +7,6 @@
 
 @section('content')
 
-<div id="admin-navbar"></div>
 <div class="admin-wrapper">
     <div class="container py-5">
         <div class="row g-4">

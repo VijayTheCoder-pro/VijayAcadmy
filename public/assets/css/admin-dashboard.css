@@ -1,5 +1,388 @@
+﻿/* ==========================================================================
+   VijayAcademy Admin Panel - Shared Layout + Dashboard Styles
+   Design System: frontend (theme.css) dark theme ke exact colors par match -
+   bg #0b1220, surface #111827, accent bootstrap blue #0d6efd, font Baloo Bhai 2
+   ========================================================================== */
 
-body { background: #0f172a; color: #f8fafc; }
-.admin-wrapper { min-height: 100vh; background: linear-gradient(180deg, #111827 0%, #0b1121 100%); }
-.admin-card { border: 1px solid rgba(255,255,255,.08); }
-.card { border-radius: 28px; }
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;700&display=swap');
+
+:root {
+    --bg: #0b1220;
+    --surface: #111827;
+    --surface-2: #16203a;
+    --surface-elevated: #111827;
+    --surface-soft: #17213d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #0d6efd;
+    --accent-light: rgba(13,110,253,0.14);
+    --accent-soft: rgba(13,110,253,0.08);
+    --border: rgba(148,163,184,0.24);
+    --shadow-soft: 0 18px 45px rgba(0,0,0,0.18);
+    --shadow-subtle: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+body.admin-layout {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Baloo Bhai 2', system-ui, sans-serif;
+    color: var(--text);
+    padding-top: 0;
+}
+
+/* ------------------------------ Sidebar ------------------------------ */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 236px;
+    background: linear-gradient(180deg, #0d1526 0%, #091020 100%);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    z-index: 1045;
+    overflow-y: auto;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 1.35rem 1.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.sidebar-brand i {
+    font-size: 1.7rem;
+    color: #84c8ff;
+    text-shadow: 0 0 14px rgba(132,200,255,0.4);
+}
+
+.sidebar-brand span {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.3px;
+    color: #e2e8f0;
+}
+
+.sidebar-brand small {
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-nav .nav-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.5rem 0.65rem 0.35rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.62rem 0.9rem;
+    border-radius: 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.sidebar-link i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background: linear-gradient(90deg, rgba(13,110,253,0.22) 0%, rgba(13,110,253,0.05) 100%);
+    color: #84c8ff;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #0d6efd;
+}
+
+.sidebar-footer {
+    padding: 0.9rem 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-footer a.text-danger {
+    color: #f87171 !important;
+}
+
+/* ------------------------------ Topbar ------------------------------ */
+.admin-main {
+    margin-left: 236px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.6rem;
+    background: rgba(8,18,34,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+
+.admin-topbar .greeting {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.admin-topbar .greeting i {
+    color: #84c8ff;
+}
+
+.admin-topbar .greeting small {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+    cursor: pointer;
+    user-select: none;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 1.6rem 1.8rem 2rem;
+}
+
+.admin-footer {
+    padding: 1rem 1.6rem;
+    background: #eef2ff;
+    color: #0b1e46 !important;
+    border-top: 1px solid rgba(34,71,157,0.14);
+    font-size: 0.84rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-footer span {
+    color: #0b1e46;
+}
+
+.admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.6);
+    z-index: 1040;
+}
+
+/* Off-canvas sidebar on mobile */
+@media (max-width: 991.98px) {
+    .admin-main {
+        margin-left: 0;
+    }
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.show {
+        transform: translateX(0);
+        box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+    .admin-backdrop.show {
+        display: block;
+    }
+}
+
+/* ------------------------------ Cards (frontend dark tokens) ------------------------------ */
+body.admin-layout .card,
+body.admin-layout .admin-card {
+    background: var(--surface-elevated) !important;
+    border-color: var(--border) !important;
+    border-radius: 1.25rem !important;
+    box-shadow: var(--shadow-subtle) !important;
+    color: var(--text);
+}
+
+body.admin-layout .card:hover,
+body.admin-layout .admin-card:hover {
+    box-shadow: 0 18px 48px rgba(13,110,253,0.08) !important;
+}
+
+body.admin-layout .bg-body-tertiary {
+    background-color: var(--surface-2) !important;
+}
+
+body.admin-layout .table thead th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+body.admin-layout .table tbody,
+body.admin-layout .table td {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.admin-layout .text-secondary,
+body.admin-layout .text-muted {
+    color: var(--muted) !important;
+}
+/* Dark-theme text/bg overrides - utility classes ko theme ke sath align karo */
+body.admin-layout .text-dark {
+    color: var(--text) !important;
+}
+
+body.admin-layout h2.text-white,
+body.admin-layout .page-header h2 {
+    color: #fff !important;
+}
+
+body.admin-layout .table-light {
+    --bs-table-bg: #16203a !important;
+    --bs-table-color: #e2e8f0 !important;
+    --bs-table-border-color: rgba(148,163,184,0.24) !important;
+}
+
+body.admin-layout .table-light th {
+    color: #94a3b8 !important;
+    border-color: rgba(148,163,184,0.24) !important;
+}
+
+body.admin-layout .text-primary {
+    color: #84c8ff !important;
+}
+
+body.admin-layout .list-group-item {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    color: var(--text);
+}
+
+/* ------------------------------ Shared pieces ------------------------------ */
+.admin-wrapper {
+    min-height: 65vh;
+}
+
+.page-header h2 {
+    color: #fff;
+}
+
+.page-header h2 i {
+    color: #84c8ff;
+    text-shadow: 0 0 12px rgba(132,200,255,0.25);
+}
+
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.avatar-large {
+    width: 96px;
+    height: 96px;
+    font-size: 2.2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.management-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.management-link i {
+    font-size: 1.15rem;
+    color: #84c8ff;
+}
+
+.management-link:hover {
+    background: linear-gradient(90deg, #0d6efd, #6ea8fe);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13,110,253,0.35);
+}
+
+.management-link:hover i {
+    color: #fff;
+}
+
+.border-start-primary,
+.border-primary {
+    border-color: #0d6efd !important;
+}
+
+.badge.bg-success-subtle {
+    background: rgba(25,135,84,0.2) !important;
+    color: #2fd58c !important;
+}
+.badge.bg-warning-subtle {
+    background: rgba(255,193,7,0.2) !important;
+    color: #ffd166 !important;
+}
+.badge.bg-info-subtle {
+    background: rgba(13,202,240,0.2) !important;
+    color: #5bd0e0 !important;
+}
